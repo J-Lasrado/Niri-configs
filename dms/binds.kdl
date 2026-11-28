@@ -2,13 +2,14 @@ binds {
      // === User Manual Binds ===
 
     // === System & Overview ===
-    Mod+D repeat=false { toggle-overview; }
+    Mod+Space repeat=false { toggle-overview; }
     Mod+Tab repeat=false { toggle-overview; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // === Application Launchers ===
     Mod+T hotkey-overlay-title="Open Terminal" { spawn "kitty"; }
-    Mod+Space hotkey-overlay-title="Application Launcher" {
+    Mod+Return hotkey-overlay-title="Open Terminal" { spawn "konsole"; }
+    Mod+D hotkey-overlay-title="Application Launcher" {
         spawn "dms" "ipc" "call" "spotlight" "toggle";
     }
     Mod+V hotkey-overlay-title="Clipboard Manager" {
@@ -52,18 +53,18 @@ binds {
     XF86AudioMicMute allow-when-locked=true {
         spawn "dms" "ipc" "call" "audio" "micmute";
     }
-		XF86AudioPause allow-when-locked=true {
-		    spawn "dms" "ipc" "call" "mpris" "playPause";
-		}
-		XF86AudioPlay allow-when-locked=true {
-		    spawn "dms" "ipc" "call" "mpris" "playPause";
-		}
-		XF86AudioPrev allow-when-locked=true {
-		    spawn "dms" "ipc" "call" "mpris" "previous";
-		}
-		XF86AudioNext allow-when-locked=true {
-		    spawn "dms" "ipc" "call" "mpris" "next";
-		}
+	XF86AudioPause allow-when-locked=true {
+		spawn "dms" "ipc" "call" "mpris" "playPause";
+	}
+	XF86AudioPlay allow-when-locked=true {
+		spawn "dms" "ipc" "call" "mpris" "playPause";
+	}
+	XF86AudioPrev allow-when-locked=true {
+		spawn "dms" "ipc" "call" "mpris" "previous";
+	}
+	XF86AudioNext allow-when-locked=true {
+		spawn "dms" "ipc" "call" "mpris" "next";
+	}
 
     // === Brightness Controls ===
     XF86MonBrightnessUp allow-when-locked=true {
@@ -82,16 +83,17 @@ binds {
     Mod+W { toggle-column-tabbed-display; }
 
     // === Focus Navigation ===
-    Mod+Left  { focus-column-left; }
     //Mod+Down  { focus-window-down; }
     //Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-workspace-down; }
+    Mod+Up    { focus-workspace-up; }
     Mod+Right { focus-column-right; }
+    Mod+Left  { focus-column-left; }
     Mod+H     { focus-column-left; }
-    Mod+J     { focus-window-down; }
-    Mod+K     { focus-window-up; }
+    Mod+J     { focus-workspace-down; }
+    Mod+K     { focus-workspace-up; }
     Mod+L     { focus-column-right; }
-     Mod+Down     { focus-workspace-down; }
-    Mod+Up        { focus-workspace-up; }
+    
 
     // === Window Movement ===
     Mod+Shift+Left  { move-column-left; }
@@ -99,8 +101,8 @@ binds {
     Mod+Shift+Up    { move-window-up; }
     Mod+Shift+Right { move-column-right; }
     Mod+Shift+H     { move-column-left; }
-    Mod+Shift+J     { move-window-down; }
-    Mod+Shift+K     { move-window-up; }
+    Mod+Shift+J     { move-column-to-workspace-down; }
+    Mod+Shift+K     { move-column-to-workspace-up; }
     Mod+Shift+L     { move-column-right; }
 
     // === Column Navigation ===
@@ -111,8 +113,8 @@ binds {
 
     // === Monitor Navigation ===
     Mod+Ctrl+Left  { focus-monitor-left; }
-    //Mod+Ctrl+Down  { focus-monitor-down; }
-    //Mod+Ctrl+Up    { focus-monitor-up; }
+    Mod+Ctrl+Down  { focus-monitor-down; }
+    Mod+Ctrl+Up    { focus-monitor-up; }
     Mod+Ctrl+Right { focus-monitor-right; }
     Mod+Ctrl+H     { focus-monitor-left; }
     Mod+Ctrl+J     { focus-monitor-down; }
@@ -130,12 +132,12 @@ binds {
     Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
 
     // === Workspace Navigation ===
-    //Mod+Page_Down      { focus-workspace-down; }
-   // Mod+Page_Up        { focus-workspace-up; }
-    //Mod+U              { focus-workspace-down; }
-    //Mod+I              { focus-workspace-up; }
-    Mod+Ctrl+Down { move-column-to-workspace-down; }
-    Mod+Ctrl+Up   { move-column-to-workspace-up; }
+    Mod+Page_Down      { focus-workspace-down; }
+    Mod+Page_Up        { focus-workspace-up; }
+    Mod+U              { focus-workspace-down; }
+    Mod+I              { focus-workspace-up; }
+   // Mod+Shift+Down      { move-column-to-workspace-down; }
+    //Mod+Ctrl+Up        { move-column-to-workspace-up; }
     Mod+Ctrl+U         { move-column-to-workspace-down; }
     Mod+Ctrl+I         { move-column-to-workspace-up; }
 
